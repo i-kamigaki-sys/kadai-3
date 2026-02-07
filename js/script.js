@@ -21,13 +21,21 @@ $('#send').on('click', function () {
 
 // Gemini API呼び出し関数
 function callGeminiAPI(message) {
-    $('#response').html('考え中...');
+    $('#response').html('変換中...');
+
+    // AIへの命令（プロンプト）を作成
+    const prompt = `
+        以下の文章を、コテコテの京都弁に変換してください。
+        解説や挨拶は一切不要です。変換後の文章のみを出力してください。
+
+        文章：${message}
+    `;
 
     // @google/genai ライブラリを使用して Gemini API を呼び出す
     genAI.models
         .generateContent({
             model: 'gemini-2.5-flash',
-            contents: message,
+            contents: prompt,
         })
         .then(function (response) {
             const aiResponse = response.text; // AIの回答を取得
